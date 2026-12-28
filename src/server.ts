@@ -18,7 +18,7 @@ export function createNinjaInBrazilMcpServer(
 
   const server = new McpServer({
     name: "ninja-in-brazil-mcp",
-    version: "1.0.0",
+    version: "1.0.1",
   });
 
   registerSystemTools(server, client);

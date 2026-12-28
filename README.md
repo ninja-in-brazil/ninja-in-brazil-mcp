@@ -2,23 +2,47 @@
 
 # 🥷 Ninja in Brazil MCP
 
-**The official [Model Context Protocol](https://modelcontextprotocol.io/) server that lets AI assistants (Claude, Cursor, Antigravity, and more) manage your Ninja in Brazil developer resume sites, experience, education, projects, and skills via the `/api/v1` REST API.**
+**Build, tailor, and audit your developer resume with nothing but conversation.** This is the official [Model Context Protocol](https://modelcontextprotocol.io/) server that turns AI assistants (Claude, Cursor, Antigravity, and more) into your personal resume coach — reading, editing, reordering, and polishing your live resume sites on [Ninja in Brazil](https://ninjainbrazil.com/display).
 
-[![Version](https://img.shields.io/badge/npm-v1.0.0-emerald.svg?style=flat-square)](https://www.npmjs.com/package/ninja-in-brazil-mcp)
+[![Version](https://img.shields.io/badge/npm-v1.0.1-emerald.svg?style=flat-square)](https://www.npmjs.com/package/ninja-in-brazil-mcp)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A518-339933.svg?style=flat-square)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio-purple.svg?style=flat-square)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-**[Manage your resume by talking to your AI assistant →](https://ninjainbrazil.com)**
+**[Your progress becomes fuel — keep your mirror polished →](https://ninjainbrazil.com/display)**
 
 </div>
 
 ---
 
-## Why Ninja in Brazil MCP?
+## Your AI Assistant Becomes Your Resume Coach
 
-Keeping a resume site up to date means logging in, clicking through forms, and reordering entries by hand — every single time you land a job, learn a skill, or ship a project. With this MCP server, you just tell your AI assistant *"add my new role at Acme to my resume site"* or *"tailor my resume for this job description"*, and it reads, edits, reorders, and audits your sites through 32 purpose-built tools. A built-in read-only mode (`NINJA_IN_BRAZIL_READ_ONLY=true`) keeps production data safe while you experiment.
+Your profile is your dojo mirror — it should reveal every step of your growth. But keeping it current means logging in, clicking through forms, and reordering entries by hand every time you land a job, learn a skill, or ship a project.
+
+Not anymore. With this MCP server, you just talk:
+
+> *"Add my new role at Acme to my resume site."*
+>
+> *"Tailor my resume for this job description."*
+>
+> *"Audit my site and tell me what's weak."*
+
+Your AI assistant then reads, edits, reorders, and audits your sites through 32 purpose-built tools — and your polished resume stays live for the world at [ninjainbrazil.com/display](https://ninjainbrazil.com/display). A built-in read-only mode (`NINJA_IN_BRAZIL_READ_ONLY=true`) lets you experiment fearlessly while production data stays safe.
+
+## The Loop: Analyze → Tailor → Build
+
+### 🪞 Analyze — face the mirror
+
+Run the `audit_resume` prompt and your assistant fetches your live site (`get_site`, or the rendered Markdown at `ninjainbrazil://sites/{id}/resume`) and flags what's holding you back: missing contact and social links, weak or unquantified experience bullets, inconsistent date formats, projects without URLs, and skill balance gaps. You get a prioritized checklist of concrete improvements to approve.
+
+### 🎯 Tailor — speak to the job you want
+
+Paste any job description into the `tailor_resume` prompt. Your assistant compares it against your current site, identifies gaps, and proposes targeted rewrites, keyword alignment, and smarter ordering of your experience, projects, and skills. It waits for your confirmation before applying a single edit — you always stay in control.
+
+### 🥷 Build — from zero to dojo-ready
+
+The `build_resume` prompt walks your assistant through creating a complete resume site from scratch (or repopulating an existing one), collecting your headline, experience, education, projects, and skills — optionally focused on a target role — so you go from blank slate to a published, growth-tracking profile in one conversation.
 
 ## At a Glance
 
@@ -33,9 +57,10 @@ Keeping a resume site up to date means logging in, clicking through forms, and r
 
 ## Key Features
 
+- **Talk, don't click:** every resume change — new role, fresh skill, shipped project — is a sentence, not a form-filling session. Your resume site at [ninjainbrazil.com/display](https://ninjainbrazil.com/display) stays your single source of truth.
 - **Full resume management:** list, get, create, update, and delete sites plus every section item; `reorder_*` tools support both `{ from_index, to_index }` moves and full index permutations, and `replace_*` tools swap an entire section array in one call.
 - **Markdown resume export:** read `ninjainbrazil://sites/{id}/resume` (`text/markdown`) to get a rendered resume without leaving your editor.
-- **Guided AI workflows:** the `build_resume`, `tailor_resume`, and `audit_resume` prompts walk your assistant through creating, job-targeting, and auditing a resume site.
+- **Guided AI workflows:** the `build_resume`, `tailor_resume`, and `audit_resume` prompts walk your assistant through building, job-targeting, and auditing your site — with confirmation before any edit.
 - **Rich item schemas:** typed inputs for experiences, education, projects, and skills — including skill pill colors (`blue`, `red`, `violet`, `green`, `cyan`) and Markdown descriptions.
 - **Read-only guardrail:** when `NINJA_IN_BRAZIL_READ_ONLY` is `true` or `1`, every mutating tool is rejected with a clear error.
 - **Health & identity:** `check_health`, `get_me`, and `update_me` tools verify connectivity and manage your profile.
@@ -102,7 +127,12 @@ npm run build
 npx -y ninja-in-brazil-mcp
 ```
 
-The server logs `[ninja-in-brazil-mcp] Server ready and listening on stdio.` once connected. Then ask your AI assistant to call `check_health` or `get_me` — or run the `build_resume` prompt to create your first resume site.
+The server logs `[ninja-in-brazil-mcp] Server ready and listening on stdio.` once connected. Then open your AI assistant and try:
+
+- *"Run `check_health` and `get_me` to make sure we're connected."*
+- *"Run the `build_resume` prompt to create my first resume site."*
+- *"Run `tailor_resume` for site `abc123` against this job description: …"*
+- *"Run `audit_resume` on site `abc123` and tell me what to fix first."*
 
 ## Surface Overview
 
@@ -121,9 +151,9 @@ The server logs `[ninja-in-brazil-mcp] Server ready and listening on stdio.` onc
 - `ninjainbrazil://sites/{id}/resume` (`text/markdown`)
 
 ### Prompts (3)
-- `build_resume`
-- `tailor_resume`
-- `audit_resume`
+- `build_resume` — guided workflow to create or populate a complete resume site
+- `tailor_resume` — review your site against a job description and propose targeted improvements
+- `audit_resume` — audit your site for completeness, clarity, formatting, and impact
 
 ## Development
 
@@ -135,7 +165,7 @@ npm run build
 
 ## Related / Ecosystem
 
-- **[Ninja in Brazil](https://ninjainbrazil.com)** — the hosted resume-site platform this server manages.
+- **[Ninja in Brazil Display](https://ninjainbrazil.com/display)** — the hosted resume-site platform this server manages; your polished profile lives here, no watermarks, fully yours.
 - **[Model Context Protocol](https://modelcontextprotocol.io/)** — the protocol this server implements.
 
 ## License

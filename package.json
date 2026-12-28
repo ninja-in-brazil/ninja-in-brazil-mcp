@@ -1,6 +1,6 @@
 {
   "name": "ninja-in-brazil-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Model Context Protocol (MCP) server for managing Ninja in Brazil developer resume sites via /api/v1",
   "main": "./dist/server.js",
   "types": "./dist/server.d.ts",
